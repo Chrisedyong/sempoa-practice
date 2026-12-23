@@ -1,6 +1,8 @@
 import { useId, useState } from "react";
+import { useText } from "./i18n.js";
 
 export default function NumberStepper({ label, hint, unit, value, min, max, step = 1, onChange }) {
+  const text = useText();
   const id = useId();
   // Holds the raw text while typing, so partial values are not clamped mid-edit.
   const [draft, setDraft] = useState(null);
@@ -19,7 +21,7 @@ export default function NumberStepper({ label, hint, unit, value, min, max, step
       <div className="stepper">
         <button
           type="button"
-          aria-label={`Decrease ${label.toLowerCase()}`}
+          aria-label={text.decrease(label)}
           disabled={value <= min}
           onClick={() => commit(value - step)}
         >
@@ -43,7 +45,7 @@ export default function NumberStepper({ label, hint, unit, value, min, max, step
         </div>
         <button
           type="button"
-          aria-label={`Increase ${label.toLowerCase()}`}
+          aria-label={text.increase(label)}
           disabled={value >= max}
           onClick={() => commit(value + step)}
         >

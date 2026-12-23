@@ -1,12 +1,9 @@
 import NumberStepper from "./NumberStepper.jsx";
+import { useText } from "./i18n.js";
 import { clamp, limitsFor } from "./questions.js";
-import { FLASH_RANGE, GAP_RANGE, LEVELS, LEVEL_UP_AFTER, levelSettings } from "./settings.js";
+import { FLASH_RANGE, GAP_RANGE, LEVEL_UP_AFTER, levelSettings } from "./settings.js";
 
-const THEMES = [
-  ["auto", "Auto"],
-  ["light", "Light"],
-  ["dark", "Dark"],
-];
+const THEMES = ["auto", "light", "dark"];
 
 function Switch({ label, hint, checked, onChange }) {
   return (
@@ -21,16 +18,16 @@ function Switch({ label, hint, checked, onChange }) {
 }
 
 export default function SettingsCard({ settings, level, onChange }) {
+  const text = useText();
   const { mode, allowCarry } = settings;
   const limits = limitsFor(mode, allowCarry);
-  const rangeHint = ([min, max]) => (min === max ? `Always ${min} in this mode` : `${min} to ${max}`);
 
   return (
     <section className="card">
-      <h2>Settings</h2>
+      <h2>{text.settings}</h2>
 
-      <div className="segments levels" role="group" aria-label="Level">
-        {LEVELS.map(({ name }, index) => (
+      <div className="segments levels" role="group" aria-label={text.levelLabel}>
+        {text.levels.map((name, index) => (
           <button
             key={name}
             type="button"
@@ -43,39 +40,45 @@ export default function SettingsCard({ settings, level, onChange }) {
       </div>
 
       <Switch
-        label="Level up"
-        hint={level < 0 ? "Pick a level to use this" : `After ${LEVEL_UP_AFTER} correct in a row`}
+        label={text.levelUpSetting[0]}
+        hint={level < 0 ? text.levelUpSetting[2] : text.levelUpSetting[1](LEVEL_UP_AFTER)}
         checked={settings.levelUp}
         onChange={(levelUp) => onChange({ levelUp })}
       />
       <Switch
-        label="Auto-start next round"
-        hint="After a correct answer"
+        label={text.beadAnswer[0]}
+        hint={text.beadAnswer[1]}
+        checked={settings.beadAnswer}
+        onChange={(beadAnswer) => onChange({ beadAnswer })}
+      />
+      <Switch
+        label={text.autoNext[0]}
+        hint={text.autoNext[1]}
         checked={settings.autoNext}
         onChange={(autoNext) => onChange({ autoNext })}
       />
 
       <details>
-        <summary>Fine-tune the level</summary>
+        <summary>{text.fineTune}</summary>
         <NumberStepper
-          label="Digits"
-          hint={rangeHint(limits.digits)}
+          label={text.digits}
+          hint={text.range(...limits.digits)}
           value={clamp(settings.digits, limits.digits)}
           min={limits.digits[0]}
           max={limits.digits[1]}
           onChange={(digits) => onChange({ digits })}
         />
         <NumberStepper
-          label="Numbers"
-          hint={rangeHint(limits.count)}
+          label={text.numbers}
+          hint={text.range(...limits.count)}
           value={clamp(settings.count, limits.count)}
           min={limits.count[0]}
           max={limits.count[1]}
           onChange={(count) => onChange({ count })}
         />
         <NumberStepper
-          label="Flash"
-          hint="Lower is faster"
+          label={text.flash[0]}
+          hint={text.flash[1]}
           unit="ms"
           value={settings.flashMs}
           min={FLASH_RANGE[0]}
@@ -84,8 +87,8 @@ export default function SettingsCard({ settings, level, onChange }) {
           onChange={(flashMs) => onChange({ flashMs })}
         />
         <NumberStepper
-          label="Gap"
-          hint="Pause between"
+          label={text.gap[0]}
+          hint={text.gap[1]}
           unit="ms"
           value={settings.gapMs}
           min={GAP_RANGE[0]}
@@ -95,8 +98,8 @@ export default function SettingsCard({ settings, level, onChange }) {
         />
         {mode === "addition" ? (
           <Switch
-            label="Allow carrying"
-            hint="Off allows up to 9 numbers"
+            label={text.carrying[0]}
+            hint={text.carrying[1]}
             checked={allowCarry}
             onChange={(value) => onChange({ allowCarry: value })}
           />
@@ -104,25 +107,25 @@ export default function SettingsCard({ settings, level, onChange }) {
       </details>
 
       <details>
-        <summary>Sound and display</summary>
+        <summary>{text.soundAndDisplay}</summary>
         <Switch
-          label="Sounds"
-          hint="Ticks and answer chimes"
+          label={text.sounds[0]}
+          hint={text.sounds[1]}
           checked={settings.sound}
           onChange={(sound) => onChange({ sound })}
         />
         <Switch
-          label="Read numbers aloud"
-          hint="Slows down fast rounds"
+          label={text.readAloud[0]}
+          hint={text.readAloud[1]}
           checked={settings.speak}
           onChange={(speak) => onChange({ speak })}
         />
         <div className="setting">
-          <span className="setting-text">Theme</span>
-          <div className="segments" role="group" aria-label="Theme">
-            {THEMES.map(([id, label]) => (
+          <span className="setting-text">{text.theme}</span>
+          <div className="segments" role="group" aria-label={text.theme}>
+            {THEMES.map((id) => (
               <button key={id} type="button" aria-pressed={settings.theme === id} onClick={() => onChange({ theme: id })}>
-                {label}
+                {text.themes[id]}
               </button>
             ))}
           </div>

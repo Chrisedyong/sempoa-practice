@@ -30,8 +30,54 @@ h2 {
 }
 
 .lede {
-  margin-top: var(--s1);
+  margin-top: calc(var(--s3) * -1);
   color: var(--ink-soft);
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  row-gap: var(--s3);
+  box-shadow: inset 0 -1px var(--line);
+}
+
+.topbar h1 {
+  width: 100%;
+}
+
+.tabs {
+  display: flex;
+  gap: var(--s4);
+}
+
+.tabs button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--ink-soft);
+  font-weight: 800;
+}
+
+.tabs button:hover,
+.tabs button[aria-current] {
+  color: var(--ink);
+}
+
+.tabs button[aria-current] {
+  border-color: var(--amber);
+}
+
+.language {
+  margin: 0;
+  padding: 0;
+}
+
+.narrow {
+  display: none;
 }
 
 /* Buttons */
@@ -465,6 +511,89 @@ button:disabled {
   fill: var(--amber);
 }
 
+.soroban-live {
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.soroban-live .bead {
+  cursor: pointer;
+  transition-duration: 0.15s;
+}
+
+.rod:focus {
+  outline: none;
+}
+
+.rod:focus-visible .soroban-rod {
+  stroke: var(--amber);
+  stroke-width: 7;
+}
+
+.readout {
+  font-size: var(--t-3xl);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-body p.correct {
+  color: var(--good);
+  font-weight: 800;
+}
+
+.stage .text-button {
+  color: var(--on-pine-soft);
+}
+
+.on-stage[aria-pressed="true"] {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.stage-body .lesson-body {
+  max-width: 55ch;
+  color: var(--on-pine);
+}
+
+.lesson-controls {
+  display: flex;
+  justify-content: center;
+  gap: var(--s3);
+}
+
+.rules,
+.steps {
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rules li {
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.steps button {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--s2) var(--s3);
+  border: 0;
+  border-radius: var(--s3);
+  background: none;
+  text-align: left;
+}
+
+.steps button:hover {
+  background: var(--hover);
+}
+
+.steps button[aria-current] {
+  background: var(--selected);
+  color: #fff;
+  font-weight: 800;
+}
+
 /* Side column */
 
 .card {
@@ -523,7 +652,7 @@ button:disabled {
   font-weight: 800;
 }
 
-.session-note {
+.note {
   margin-top: var(--s3);
   color: var(--ink-soft);
   font-size: var(--t-sm);
@@ -677,6 +806,23 @@ kbd {
 }
 
 @media (max-width: 560px) {
+  .wide {
+    display: none;
+  }
+
+  .narrow {
+    display: inline;
+  }
+
+  .language {
+    min-width: 44px;
+    text-align: right;
+  }
+
+  .tabs {
+    gap: var(--s3);
+  }
+
   .page {
     padding: var(--s4) var(--s3);
   }
@@ -687,6 +833,7 @@ kbd {
 
   /* Stage first, so Start is visible without scrolling. */
   .modes,
+  .lede,
   .controls {
     order: 1;
   }
@@ -715,7 +862,11 @@ kbd {
     padding: var(--s3);
   }
 
-  .soroban {
+  .soroban-live {
+    width: 100%;
+  }
+
+  .soroban:not(.soroban-live) {
     width: 78%;
   }
 

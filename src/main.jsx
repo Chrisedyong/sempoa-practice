@@ -15,3 +15,8 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 )
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  // Offline use is a bonus, so a failure here should not disturb practice.
+  navigator.serviceWorker.register('./sw.js').catch(() => {})
+}

@@ -1,11 +1,4 @@
-export const MODES = [
-  { id: "addition", label: "Addition", about: "Classic sempoa addition, with or without carrying." },
-  { id: "subtraction", label: "Add / Sub", about: "Start from the first number, then add or subtract each one that follows." },
-  { id: "multiplication", label: "Multiply", about: "Multiply the factors in the order they appear." },
-  { id: "division", label: "Divide", about: "Divide step by step. Every answer is a whole number." },
-  { id: "friends5", label: "Small friends", about: "Practise making 5. For example, +4 becomes +5 −1." },
-  { id: "friends10", label: "Big friends", about: "Practise making 10. For example, +7 becomes +10 −3." },
-];
+export const MODES = ["addition", "subtraction", "multiplication", "division", "friends5", "friends10"];
 
 const MAX_FACTOR = 12;
 
@@ -131,8 +124,7 @@ export function explainStep(total, { op, value }) {
   const technique = techniqueFor(total, op, value);
   if (technique === "direct") return null;
   const base = technique === "small" ? 5 : 10;
-  const friend = base - value;
-  return op === "+" ? `Add ${base}, take away ${friend}` : `Take away ${base}, add ${friend}`;
+  return { op, base, friend: base - value };
 }
 
 function friends(technique, count) {

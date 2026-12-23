@@ -1,15 +1,13 @@
-import { MODES, clamp } from "./questions.js";
-
 export const LEVEL_UP_AFTER = 5;
 export const FLASH_RANGE = [50, 5000];
 export const GAP_RANGE = [0, 5000];
 
 // `factors` replaces the number settings in multiply and divide, where long chains get hard quickly.
 export const LEVELS = [
-  { name: "Beginner", digits: 1, count: 3, flashMs: 1500, gapMs: 400, allowCarry: false, factors: { digits: 1, count: 2 } },
-  { name: "Intermediate", digits: 1, count: 5, flashMs: 1100, gapMs: 300, allowCarry: true, factors: { digits: 1, count: 3 } },
-  { name: "Advanced", digits: 2, count: 6, flashMs: 900, gapMs: 250, allowCarry: true, factors: { digits: 2, count: 3 } },
-  { name: "Expert", digits: 3, count: 10, flashMs: 700, gapMs: 200, allowCarry: true, factors: { digits: 2, count: 4 } },
+  { digits: 1, count: 3, flashMs: 1500, gapMs: 400, allowCarry: false, factors: { digits: 1, count: 2 } },
+  { digits: 1, count: 5, flashMs: 1100, gapMs: 300, allowCarry: true, factors: { digits: 1, count: 3 } },
+  { digits: 2, count: 6, flashMs: 900, gapMs: 250, allowCarry: true, factors: { digits: 2, count: 3 } },
+  { digits: 3, count: 10, flashMs: 700, gapMs: 200, allowCarry: true, factors: { digits: 2, count: 4 } },
 ];
 
 export function levelSettings(index, mode) {
@@ -34,23 +32,37 @@ export const DEFAULT_SETTINGS = {
   ...levelSettings(0, "addition"),
   autoNext: true,
   levelUp: true,
+  beadAnswer: false,
   sound: true,
   speak: false,
   theme: "auto",
+  lang: "en",
 };
 
-// Saved data may be old or damaged, so keep only values of the right type and range.
-export function cleanSettings(saved) {
+// Only device preferences are remembered. Mode, level and speed start fresh for the next person.
+export function packSettings({ lang, theme, sound, speak }) {
+  return { lang, theme, sound, speak };
+}
+
+// Saved data may be old or damaged, so keep only valid values.
+export function loadSettings(saved) {
   const settings = { ...DEFAULT_SETTINGS };
-  for (const [key, fallback] of Object.entries(DEFAULT_SETTINGS)) {
-    const value = saved?.[key];
-    if (typeof value === typeof fallback && !Number.isNaN(value)) settings[key] = value;
-  }
-  if (!MODES.some(({ id }) => id === settings.mode)) settings.mode = DEFAULT_SETTINGS.mode;
-  if (!["auto", "light", "dark"].includes(settings.theme)) settings.theme = "auto";
-  settings.digits = clamp(Math.round(settings.digits), [1, 9]);
-  settings.count = clamp(Math.round(settings.count), [1, 50]);
-  settings.flashMs = clamp(settings.flashMs, FLASH_RANGE);
-  settings.gapMs = clamp(settings.gapMs, GAP_RANGE);
+  if (["auto", "light", "dark"].includes(saved?.theme)) settings.theme = saved.theme;
+  if (["en", "id"].includes(saved?.lang)) settings.lang = saved.lang;
+  else if (navigator.language?.startsWith("id")) settings.lang = "id";
+  if (typeof saved?.sound === "boolean") settings.sound = saved.sound;
+  if (typeof saved?.speak === "boolean") settings.speak = saved.speak;
   return settings;
 }
+
+// What the sempoa shows at the start of each lesson step, and what it should show at the end.
+export const LESSON_BEADS = [
+  { start: 0, goal: 3 },
+  { start: 0, goal: 7 },
+  { start: 0, goal: 42 },
+  { start: 2, goal: 4 },
+  { start: 3, goal: 7 },
+  { start: 8, goal: 15 },
+  { start: 12, goal: 5 },
+  { start: 6, goal: 9 },
+];

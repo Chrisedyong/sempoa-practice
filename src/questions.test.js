@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { MODES, explainStep, generateQuestion, limitsFor, techniqueFor } from "./questions.js";
-import { DEFAULT_SETTINGS, LEVELS, cleanSettings, levelOf, levelSettings } from "./settings.js";
+import { DEFAULT_SETTINGS, LESSON_BEADS, LEVELS, levelOf, levelSettings, loadSettings, packSettings } from "./settings.js";
+import { TEXT } from "./i18n.js";
 import { EMPTY_PROGRESS, recordAnswer } from "./progress.js";
 
 const ROUNDS = 300;
@@ -11,7 +12,7 @@ function eachQuestion(settings, check) {
 }
 
 test("every mode returns whole running totals that end at the answer", () => {
-  for (const { id } of MODES) {
+  for (const id of MODES) {
     for (const digits of [1, 2, 9]) {
       eachQuestion({ mode: id, digits, count: 5, allowCarry: true }, (q) => {
         assert.equal(q.steps.length, 5);
@@ -58,16 +59,16 @@ test("friend drills stay on the sempoa and mostly use their technique", () => {
 });
 
 test("steps are explained with the right friend", () => {
-  assert.equal(explainStep(3, { op: "+", value: 4 }), "Add 5, take away 1");
-  assert.equal(explainStep(6, { op: "−", value: 3 }), "Take away 5, add 2");
-  assert.equal(explainStep(8, { op: "+", value: 7 }), "Add 10, take away 3");
-  assert.equal(explainStep(12, { op: "−", value: 7 }), "Take away 10, add 3");
+  assert.deepEqual(explainStep(3, { op: "+", value: 4 }), { op: "+", base: 5, friend: 1 });
+  assert.deepEqual(explainStep(6, { op: "−", value: 3 }), { op: "−", base: 5, friend: 2 });
+  assert.deepEqual(explainStep(8, { op: "+", value: 7 }), { op: "+", base: 10, friend: 3 });
+  assert.deepEqual(explainStep(12, { op: "−", value: 7 }), { op: "−", base: 10, friend: 3 });
   assert.equal(explainStep(1, { op: "+", value: 2 }), null);
   assert.equal(explainStep(2, { op: "−", value: 7 }), null);
 });
 
 test("levels are recognised in every mode", () => {
-  for (const { id: mode } of MODES) {
+  for (const mode of MODES) {
     LEVELS.forEach((_, index) => {
       assert.equal(levelOf({ ...DEFAULT_SETTINGS, mode, ...levelSettings(index, mode) }), index);
     });
@@ -75,10 +76,30 @@ test("levels are recognised in every mode", () => {
   assert.equal(levelOf({ ...DEFAULT_SETTINGS, flashMs: 1234 }), -1);
 });
 
-test("damaged saved settings fall back safely", () => {
-  assert.deepEqual(cleanSettings(null), DEFAULT_SETTINGS);
-  assert.deepEqual(cleanSettings({ mode: "nope", digits: "x", theme: "pink" }), DEFAULT_SETTINGS);
-  assert.equal(cleanSettings({ count: 9999 }).count, 50);
+test("only device preferences are remembered between visits", () => {
+  const used = { ...DEFAULT_SETTINGS, mode: "division", count: 9, theme: "dark", lang: "id", sound: false };
+  const saved = JSON.parse(JSON.stringify(packSettings(used)));
+  assert.deepEqual(loadSettings(saved), { ...DEFAULT_SETTINGS, theme: "dark", lang: "id", sound: false });
+});
+
+test("old or damaged saved settings fall back", () => {
+  const damaged = { lang: "en", mode: "division", digits: 7, theme: "pink", sound: "loud" };
+  assert.deepEqual(loadSettings(damaged), DEFAULT_SETTINGS);
+  assert.doesNotThrow(() => loadSettings(null));
+});
+
+test("both languages have the same texts", () => {
+  const shape = (value) => {
+    if (Array.isArray(value)) return value.map(shape);
+    if (value && typeof value === "object") {
+      return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, shape(item)]));
+    }
+    return typeof value;
+  };
+  assert.deepEqual(shape(TEXT.id), shape(TEXT.en));
+  assert.equal(TEXT.en.lesson.length, LESSON_BEADS.length);
+  assert.equal(TEXT.en.levels.length, LEVELS.length);
+  for (const mode of MODES) assert.ok(TEXT.en.modes[mode]);
 });
 
 test("progress tracks accuracy, runs and time", () => {

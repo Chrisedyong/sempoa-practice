@@ -32,13 +32,17 @@ export function playWrong() {
   tone(220, 0.16, 0.3, 0.12);
 }
 
-const WORDS = { "+": "plus", "−": "minus", "×": "times", "÷": "divided by", "-": "minus" };
+const VOICES = {
+  en: { locale: "en-US", words: { "+": "plus", "−": "minus", "×": "times", "÷": "divided by", "-": "minus" } },
+  id: { locale: "id-ID", words: { "+": "tambah", "−": "kurang", "×": "kali", "÷": "bagi", "-": "minus" } },
+};
 
-export function speak(token) {
+export function speak(token, lang) {
   if (!("speechSynthesis" in window)) return;
-  const text = token.replace(/[+−×÷-]/g, (sign) => `${WORDS[sign]} `);
+  const { locale, words } = VOICES[lang];
+  const text = token.replace(/[+−×÷-]/g, (sign) => `${words[sign]} `);
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "en-US";
+  utterance.lang = locale;
   utterance.rate = 1.2;
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(utterance);

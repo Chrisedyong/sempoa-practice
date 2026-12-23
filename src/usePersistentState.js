@@ -8,16 +8,17 @@ function read(key) {
   }
 }
 
-export default function usePersistentState(key, clean) {
-  const [value, setValue] = useState(() => clean(read(key)));
+// `load` turns saved data into state, and `pack` picks the part of the state worth saving.
+export default function usePersistentState(key, load, pack) {
+  const [value, setValue] = useState(() => load(read(key)));
 
   useEffect(() => {
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      localStorage.setItem(key, JSON.stringify(pack(value)));
     } catch {
-      // Storage can be blocked or full. Practice still works, it just is not saved.
+      // Storage can be blocked or full. Everything still works, it just is not saved.
     }
-  }, [key, value]);
+  }, [key, pack, value]);
 
   return [value, setValue];
 }
