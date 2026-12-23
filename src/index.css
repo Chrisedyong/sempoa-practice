@@ -72,6 +72,20 @@
   color-scheme: dark;
 }
 
+:root[data-theme="christmas"] {
+  color-scheme: dark;
+  --page: #13233c;
+  --surface: #1b2f4d;
+  --field: #11203a;
+  --hover: #294268;
+  --track: #142641;
+  --line: #34496b;
+  --control-line: #8499b8;
+  --ink: #f3f7fc;
+  --ink-soft: #b9c8de;
+  --selected: #b3262e;
+}
+
 *,
 *::before,
 *::after {

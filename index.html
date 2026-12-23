@@ -2,6 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // A page saved by the browser can ask for files that a newer version has replaced.
+      // Fetch the newest page once instead of staying blank.
+      addEventListener('error', function (event) {
+        var file = event.target.src || event.target.href || ''
+        if (file.indexOf('/assets/') < 0) return
+        try {
+          if (sessionStorage.getItem('sempoa.reloaded')) return
+          sessionStorage.setItem('sempoa.reloaded', '1')
+        } catch (e) { return }
+        fetch(location.href, { cache: 'reload' }).then(function () { location.reload() })
+      }, true)
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sempoa Practice</title>
     <meta name="description" content="Practise sempoa mental arithmetic with flash numbers, a movable sempoa and a short lesson." />

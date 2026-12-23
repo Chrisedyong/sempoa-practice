@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { MODES, explainStep, generateQuestion, limitsFor, techniqueFor } from "./questions.js";
-import { DEFAULT_SETTINGS, LESSON_BEADS, LEVELS, levelOf, levelSettings, loadSettings, packSettings } from "./settings.js";
+import { DEFAULT_SETTINGS, LESSON_BEADS, LEVELS, levelOf, levelSettings, loadSettings, packSettings, themeToShow } from "./settings.js";
 import { TEXT } from "./i18n.js";
 import { EMPTY_PROGRESS, recordAnswer } from "./progress.js";
 
@@ -86,6 +86,13 @@ test("old or damaged saved settings fall back", () => {
   const damaged = { lang: "en", mode: "division", digits: 7, theme: "pink", sound: "loud" };
   assert.deepEqual(loadSettings(damaged), DEFAULT_SETTINGS);
   assert.doesNotThrow(() => loadSettings(null));
+});
+
+test("auto becomes the Christmas theme only in December", () => {
+  assert.equal(themeToShow("auto", new Date(2026, 11, 1)), "christmas");
+  assert.equal(themeToShow("auto", new Date(2027, 0, 1)), "auto");
+  assert.equal(themeToShow("light", new Date(2026, 11, 25)), "light");
+  assert.equal(themeToShow("christmas", new Date(2027, 5, 1)), "christmas");
 });
 
 test("both languages have the same texts", () => {

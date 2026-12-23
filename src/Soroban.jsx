@@ -23,6 +23,16 @@ const BEAD_POINTS = [
   .map((point) => point.join(","))
   .join(" ");
 
+// A layer of snow along the top of the frame, with one soft drip per rod.
+function snowPath(width, rods) {
+  const step = (width - 8) / rods;
+  const drips = Array.from({ length: rods }, (_, i) => {
+    const depth = [7, 12, 5, 9][i % 4];
+    return `q${-step / 4} ${depth} ${-step / 2} 0t${-step / 2} 0`;
+  });
+  return `M4 5Q${width * 0.2} -9 ${width * 0.45} -5T${width - 4} 5${drips.join("")}Z`;
+}
+
 function Bead({ x, y, active, onClick }) {
   return (
     <g
@@ -135,6 +145,8 @@ export default function Soroban({ value = 0, minRods = 7, negative = value < 0, 
           />
         ) : null;
       })}
+      {/* Shown by the Christmas theme only. */}
+      <path className="soroban-snow" d={snowPath(width, rods)} />
     </svg>
   );
 }

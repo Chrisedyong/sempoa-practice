@@ -1,10 +1,11 @@
 import { useLayoutEffect, useState } from "react";
+import ChristmasScene from "./ChristmasScene.jsx";
 import FreeSempoa from "./FreeSempoa.jsx";
 import Lesson from "./Lesson.jsx";
 import Practice from "./Practice.jsx";
 import { LANGUAGES, TEXT, TextContext } from "./i18n.js";
 import { EMPTY_PROGRESS } from "./progress.js";
-import { loadSettings, packSettings } from "./settings.js";
+import { loadSettings, packSettings, themeToShow } from "./settings.js";
 import usePersistentState from "./usePersistentState.js";
 import "./App.css";
 
@@ -14,7 +15,8 @@ export default function App() {
   // Kept here so they survive switching pages, but never saved.
   const [progress, setProgress] = useState(EMPTY_PROGRESS);
   const [mistakes, setMistakes] = useState([]);
-  const { lang, theme } = settings;
+  const { lang } = settings;
+  const theme = themeToShow(settings.theme);
   const text = TEXT[lang];
   const otherLang = lang === "en" ? "id" : "en";
 
@@ -48,6 +50,7 @@ export default function App() {
 
   return (
     <TextContext value={text}>
+      {theme === "christmas" ? <ChristmasScene /> : null}
       <div className="page">
         {view === "practice" && (
           <Practice

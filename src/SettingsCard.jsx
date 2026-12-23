@@ -1,9 +1,7 @@
 import NumberStepper from "./NumberStepper.jsx";
 import { useText } from "./i18n.js";
 import { clamp, limitsFor } from "./questions.js";
-import { FLASH_RANGE, GAP_RANGE, LEVEL_UP_AFTER, levelSettings } from "./settings.js";
-
-const THEMES = ["auto", "light", "dark"];
+import { FLASH_RANGE, GAP_RANGE, LEVEL_UP_AFTER, THEMES, levelSettings } from "./settings.js";
 
 function Switch({ label, hint, checked, onChange }) {
   return (
@@ -120,9 +118,12 @@ export default function SettingsCard({ settings, level, onChange }) {
           checked={settings.speak}
           onChange={(speak) => onChange({ speak })}
         />
-        <div className="setting">
-          <span className="setting-text">{text.theme}</span>
-          <div className="segments" role="group" aria-label={text.theme}>
+        <div className="setting theme-setting">
+          <span className="setting-text">
+            {text.theme[0]}
+            <small>{text.theme[1]}</small>
+          </span>
+          <div className="segments levels" role="group" aria-label={text.theme[0]}>
             {THEMES.map((id) => (
               <button key={id} type="button" aria-pressed={settings.theme === id} onClick={() => onChange({ theme: id })}>
                 {text.themes[id]}

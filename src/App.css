@@ -473,6 +473,10 @@ button:disabled {
   stroke: #6e3f22;
 }
 
+.soroban-snow {
+  display: none;
+}
+
 .soroban-sign {
   fill: var(--amber);
 }
@@ -795,6 +799,174 @@ kbd {
   color: var(--ink);
 }
 
+.theme-setting {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.theme-setting .levels {
+  margin-bottom: 0;
+}
+
+/* Christmas theme */
+
+[data-theme="christmas"] .page {
+  /* Leaves the trees in view below the last card. */
+  padding-bottom: 233px;
+}
+
+[data-theme="christmas"] .soroban {
+  overflow: visible;
+}
+
+[data-theme="christmas"] .soroban-frame {
+  stroke: #b3262e;
+}
+
+[data-theme="christmas"] .soroban-beam {
+  fill: #fff;
+}
+
+[data-theme="christmas"] .soroban-dot {
+  fill: #b3262e;
+}
+
+[data-theme="christmas"] .soroban-snow {
+  display: block;
+  fill: #eef4fb;
+  pointer-events: none;
+}
+
+[data-theme="christmas"] .bead polygon {
+  fill: #2f8f63;
+  stroke: #0f3d2a;
+}
+
+[data-theme="christmas"] .bead line {
+  stroke: #0f3d2a;
+}
+
+[data-theme="christmas"] .bead-active polygon {
+  fill: var(--amber);
+  stroke: #7d4a28;
+}
+
+/* Loose text needs its own panel, because snow and trees pass behind it. */
+[data-theme="christmas"] .lede,
+[data-theme="christmas"] .keys {
+  padding: var(--s2) var(--s3);
+  border-radius: var(--s3);
+  background: var(--surface);
+}
+
+[data-theme="christmas"] .lede {
+  margin-top: 0;
+}
+
+.scene {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#0b1730, #1c3557 61.8%, #34547c);
+  pointer-events: none;
+}
+
+.ground {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 89px;
+  fill: #dfe9f5;
+}
+
+.tree {
+  position: absolute;
+  bottom: 21px;
+}
+
+.tree-tier {
+  fill: #1d6b4a;
+}
+
+.tree-snow {
+  fill: #eef4fb;
+}
+
+.tree-back-left,
+.tree-back-right {
+  bottom: 55px;
+  height: 144px;
+  opacity: 0.55;
+}
+
+.tree-back-left {
+  left: 21%;
+}
+
+.tree-back-right {
+  right: 26%;
+  height: 178px;
+}
+
+.tree-front {
+  right: 21px;
+  height: 377px;
+}
+
+.tree-front-left {
+  left: 21px;
+  height: 233px;
+}
+
+.tree-bead {
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+.tree-bead.red {
+  fill: #e5484d;
+}
+
+.tree-bead.gold,
+.tree-star {
+  fill: #f2b33d;
+}
+
+.tree-bead.ice {
+  fill: #bfe0ff;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.5;
+  }
+}
+
+.flake {
+  position: absolute;
+  top: -13px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #fff;
+  animation: fall var(--fall) linear var(--delay) infinite;
+}
+
+@keyframes fall {
+  50% {
+    transform: translate(var(--drift), 52vh);
+  }
+
+  100% {
+    transform: translate(0, 104vh);
+  }
+}
+
 /* Stack before the side column gets too narrow for its controls. */
 
 @media (max-width: 960px) {
@@ -825,6 +997,16 @@ kbd {
 
   .page {
     padding: var(--s4) var(--s3);
+  }
+
+  .tree-front {
+    right: 0;
+    height: 233px;
+  }
+
+  .tree-front-left {
+    left: 0;
+    height: 144px;
   }
 
   h1 {
@@ -880,6 +1062,11 @@ kbd {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Still snow, spread over the sky. */
+  .flake {
+    top: var(--y);
+  }
+
   *,
   *::before {
     animation: none !important;

@@ -39,6 +39,13 @@ export const DEFAULT_SETTINGS = {
   lang: "en",
 };
 
+export const THEMES = ["auto", "light", "dark", "christmas"];
+
+// Auto dresses up for December, then goes back to following the device by itself.
+export function themeToShow(theme, now = new Date()) {
+  return theme === "auto" && now.getMonth() === 11 ? "christmas" : theme;
+}
+
 // Only device preferences are remembered. Mode, level and speed start fresh for the next person.
 export function packSettings({ lang, theme, sound, speak }) {
   return { lang, theme, sound, speak };
@@ -47,7 +54,7 @@ export function packSettings({ lang, theme, sound, speak }) {
 // Saved data may be old or damaged, so keep only valid values.
 export function loadSettings(saved) {
   const settings = { ...DEFAULT_SETTINGS };
-  if (["auto", "light", "dark"].includes(saved?.theme)) settings.theme = saved.theme;
+  if (THEMES.includes(saved?.theme)) settings.theme = saved.theme;
   if (["en", "id"].includes(saved?.lang)) settings.lang = saved.lang;
   else if (navigator.language?.startsWith("id")) settings.lang = "id";
   if (typeof saved?.sound === "boolean") settings.sound = saved.sound;
