@@ -42,7 +42,6 @@
   --ink: light-dark(#14291f, #e6f0ea);
   --ink-soft: light-dark(#4a6055, #a3b8ad);
   --selected: light-dark(#143a2d, #2c7658);
-  --chart: light-dark(#2c7658, #3f9b76);
 
   /* The stage stays dark in both themes. */
   --pine: #143a2d;
@@ -82,12 +81,9 @@
 body,
 h1,
 h2,
-h3,
 p,
 dl,
-dd,
-ul {
-  padding: 0;
+dd {
   margin: 0;
 }
 

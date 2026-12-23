@@ -3,6 +3,13 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
+// Earlier versions saved progress in the browser. Remove what they left behind.
+try {
+  localStorage.removeItem('sempoa.progress')
+} catch {
+  // Storage is blocked, so there is nothing to remove.
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />

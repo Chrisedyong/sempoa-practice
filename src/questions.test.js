@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { MODES, explainStep, generateQuestion, limitsFor, techniqueFor } from "./questions.js";
 import { DEFAULT_SETTINGS, LEVELS, cleanSettings, levelOf, levelSettings } from "./settings.js";
-import { EMPTY_PROGRESS, cleanProgress, dayStreak, lastWeek, recordAnswer } from "./progress.js";
+import { EMPTY_PROGRESS, recordAnswer } from "./progress.js";
 
 const ROUNDS = 300;
 
@@ -75,24 +75,15 @@ test("levels are recognised in every mode", () => {
   assert.equal(levelOf({ ...DEFAULT_SETTINGS, flashMs: 1234 }), -1);
 });
 
-test("damaged saved data falls back safely", () => {
+test("damaged saved settings fall back safely", () => {
   assert.deepEqual(cleanSettings(null), DEFAULT_SETTINGS);
   assert.deepEqual(cleanSettings({ mode: "nope", digits: "x", theme: "pink" }), DEFAULT_SETTINGS);
   assert.equal(cleanSettings({ count: 9999 }).count, 50);
-  assert.deepEqual(cleanProgress({ attempted: "x", days: { a: null } }), EMPTY_PROGRESS);
 });
 
-test("progress tracks runs, days and the last week", () => {
-  const monday = new Date(2026, 2, 2, 20);
-  const tuesday = new Date(2026, 2, 3, 8);
-  const wednesday = new Date(2026, 2, 4, 8);
-  let p = recordAnswer(EMPTY_PROGRESS, true, 1000, monday);
-  p = recordAnswer(p, true, 1000, tuesday);
-  p = recordAnswer(p, false, 1000, tuesday);
-  assert.equal(p.bestStreak, 2);
-  assert.equal(p.streak, 0);
-  assert.equal(dayStreak(p.days, tuesday), 2);
-  assert.equal(dayStreak(p.days, wednesday), 2);
-  assert.equal(dayStreak(p.days, new Date(2026, 2, 5)), 0);
-  assert.deepEqual(lastWeek(p.days, tuesday).map((d) => d.correct), [0, 0, 0, 0, 0, 1, 1]);
+test("progress tracks accuracy, runs and time", () => {
+  let p = recordAnswer(EMPTY_PROGRESS, true, 1000);
+  p = recordAnswer(p, true, 2000);
+  p = recordAnswer(p, false, 3000);
+  assert.deepEqual(p, { attempted: 3, correct: 2, streak: 0, bestStreak: 2, totalInputMs: 6000 });
 });

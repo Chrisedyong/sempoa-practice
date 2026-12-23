@@ -5,7 +5,7 @@ import Replay from "./Replay.jsx";
 import SettingsCard from "./SettingsCard.jsx";
 import Soroban from "./Soroban.jsx";
 import { formatMs, formatNumber } from "./format.js";
-import { EMPTY_PROGRESS, cleanProgress, recordAnswer } from "./progress.js";
+import { EMPTY_PROGRESS, recordAnswer } from "./progress.js";
 import { MODES, generateQuestion } from "./questions.js";
 import { LEVELS, LEVEL_UP_AFTER, cleanSettings, levelOf, levelSettings } from "./settings.js";
 import { playCorrect, playCount, playTick, playWrong, speak, speechMs, stopSpeaking } from "./sound.js";
@@ -33,7 +33,7 @@ function cleanAnswer(raw) {
 
 export default function App() {
   const [settings, setSettings] = usePersistentState("sempoa.settings", cleanSettings);
-  const [progress, setProgress] = usePersistentState("sempoa.progress", cleanProgress);
+  const [progress, setProgress] = useState(EMPTY_PROGRESS);
 
   const [phase, setPhase] = useState("idle");
   const [question, setQuestion] = useState(null);
@@ -171,10 +171,8 @@ export default function App() {
   }
 
   function resetProgress() {
-    if (window.confirm("Erase your saved progress on this device?")) {
-      setProgress(EMPTY_PROGRESS);
-      setLevelRun(0);
-    }
+    setProgress(EMPTY_PROGRESS);
+    setLevelRun(0);
   }
 
   // Only correct answers move on by themselves. Mistakes wait, so there is time to learn from them.
