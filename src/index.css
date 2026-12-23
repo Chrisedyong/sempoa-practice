@@ -1,111 +1,103 @@
+@font-face {
+  font-family: "M PLUS Rounded 1c";
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/m-plus-rounded-1c-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "M PLUS Rounded 1c";
+  font-weight: 800;
+  font-display: swap;
+  src: url("./assets/fonts/m-plus-rounded-1c-latin-800-normal.woff2") format("woff2");
+}
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --phi: 1.618;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Spacing: each step is about 1.618x the last. */
+  --s1: 5px;
+  --s2: 8px;
+  --s3: 13px;
+  --s4: 21px;
+  --s5: 34px;
+  --s6: 55px;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
+  /* Type: steps of the square root of phi (1.272). Full phi steps jump too far for UI text. */
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.272rem;
+  --t-xl: 1.618rem;
+  --t-2xl: 2.058rem;
+  --t-3xl: 2.618rem;
+  --t-flash: 6.854rem;
+
+  --page: light-dark(#e4ece7, #0d1713);
+  --surface: light-dark(#f8fbf9, #17251f);
+  --field: light-dark(#ffffff, #0f1b16);
+  --hover: light-dark(#e4ece7, #22352c);
+  --track: light-dark(#d0ddd5, #1a2a23);
+  --line: light-dark(#c9d6ce, #2d4238);
+  --control-line: light-dark(#71877b, #6f8a7c);
+  --ink: light-dark(#14291f, #e6f0ea);
+  --ink-soft: light-dark(#4a6055, #a3b8ad);
+  --selected: light-dark(#143a2d, #2c7658);
+  --chart: light-dark(#2c7658, #3f9b76);
+
+  /* The stage stays dark in both themes. */
+  --pine: #143a2d;
+  --pine-deep: #0c271e;
+  --pine-line: #3b6656;
+  --on-pine: #edf5f0;
+  --on-pine-soft: #a9c4b7;
+  --amber: #f2b33d;
+  --amber-hover: #ffc65c;
+  --on-amber: #14291f;
+  --good: #7fe0ac;
+  --bad: #ffa58a;
+
+  font-family: "M PLUS Rounded 1c", ui-rounded, system-ui, sans-serif;
+  font-weight: 500;
+  line-height: 1.618;
+  color: var(--ink);
+  background: var(--page);
   color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
-body {
-  margin: 0;
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+body,
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  padding: 0;
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+button,
+input {
+  font: inherit;
+  color: inherit;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
 }
